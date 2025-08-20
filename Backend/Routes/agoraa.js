@@ -128,7 +128,6 @@ router.delete('/delete-room/:linkId', auth, async (req, res) => {
 });
 
 
-// Delete all upcoming meetings in a recurring series
 router.delete('/delete-upcoming/:linkId', auth, async (req, res) => {
   try {
     const { linkId } = req.params;
@@ -171,17 +170,6 @@ router.delete('/delete-upcoming/:linkId', auth, async (req, res) => {
   }
 });
 
-router.get('/rooms', auth, async (req, res) => {
-  try {
-    const rooms = await Agora.find({ "user._id": req.user._id })
-      .sort({ createdAt: -1 }); 
-
-    res.status(200).json(rooms);
-  } catch (error) {
-    console.error('Error fetching rooms:', error);
-    res.status(500).json({ error: 'Could not fetch rooms' });
-  }
-});
 
 router.get('/Upcomeing-rooms', auth, async (req, res) => {
   try {

@@ -61,17 +61,21 @@ const Upcomming = () => {
   };
 
   return (
-    <div className="space-y-3">
+    <div className="flex flex-col items-center space-y-4">
+   
+      <h2 className="text-lg font-semibold text-center text-[#2A2A72]">Upcoming Meetings</h2>
+
+      {/* Meeting Cards */}
       {rooms.length > 0 ? (
-        rooms.slice(0, 5).map((room)=> (
+        rooms.slice(0, 5).map((room) => (
           <div
             key={room._id}
-            className="bg-white shadow-lg rounded-xl p-2 justify-between"
+            className="bg-white overflow-hidden shadow-lg rounded-xl p-2 w-full max-w-md"
           >
             <h2 className="text-lg font-medium md:text-xl text-[#2A2A72]">
               {room.meetingType}
             </h2>
-            <div className="text-xs md:text-sm flex text-gray-500 gap-2">
+            <div className="text-[12px] md:text-xs flex text-gray-500 gap-2">
               <p>
                 {new Date(room.meetingDate).toLocaleDateString("en-US", {
                   month: "short",
@@ -82,7 +86,7 @@ const Upcomming = () => {
               <p>{room.meetingTime}</p>
             </div>
 
-            <div className="flex pl-2 pr-2 justify-between text-center gap-1 mt-3">
+            <div className="flex pr-2 justify-between text-center gap-1 mt-3">
               <Link
                 to={`/room/${room.linkId}`}
                 className="py-1 px-4 rounded-full bg-[#2A2A72] cursor-pointer hover:bg-blue-700 text-white text-xs md:text-sm transition-colors"
@@ -128,6 +132,8 @@ const Upcomming = () => {
       ) : (
         <p className="text-gray-500 text-sm">No meetings yet</p>
       )}
+
+      {/* Delete Modal */}
       {showModal && (
         <div className="fixed inset-0 bg-gray-500/60 flex items-center justify-center z-50">
           <div className="bg-gray-100 rounded-lg shadow-lg w-80 p-5">
